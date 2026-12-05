@@ -1,0 +1,80 @@
+== UJI PERMUTASI (rata-rata per pidato; 5 internasional vs 3 domestik) ==
+local  selisih(int-dom)=+0.100  p_perm=0.024  (210 permutasi; p minimum yang mungkin = 0.010)
+glob   selisih(int-dom)=+0.154  p_perm=0.005  (210 permutasi; p minimum yang mungkin = 0.010)
+V      selisih(int-dom)=+0.171  p_perm=0.010  (210 permutasi; p minimum yang mungkin = 0.010)
+A      selisih(int-dom)=+0.121  p_perm=0.005  (210 permutasi; p minimum yang mungkin = 0.010)
+D      selisih(int-dom)=+0.136  p_perm=0.076  (210 permutasi; p minimum yang mungkin = 0.010)
+
+== Koherensi lokal ~ konteks + log(n) (n_kalimat=594, n_pidato=10) ==
+local_coh ~ intl + logn
+             est     se     lo     hi      p
+Intercept  0.302  0.119  0.069  0.535  0.011
+intl       0.098  0.041  0.017  0.178  0.017
+logn       0.000  0.027 -0.052  0.053  0.996
+
+== Koherensi global ~ konteks + log(n) (n_kalimat=604, n_pidato=10) ==
+global_coh ~ intl + logn
+             est     se     lo     hi    p
+Intercept  0.644  0.062  0.522  0.766  0.0
+intl       0.115  0.022  0.072  0.157  0.0
+logn      -0.054  0.014 -0.081 -0.027  0.0
+
+== SENSITIVITAS tanpa pidato 8: koherensi lokal (n_kalimat=328, n_pidato=9) ==
+local_coh ~ intl
+             est     se     lo     hi      p
+Intercept  0.298  0.031  0.237  0.359  0.000
+intl       0.102  0.039  0.027  0.178  0.008
+
+== SENSITIVITAS tanpa pidato 8: koherensi global (n_kalimat=337, n_pidato=9) ==
+global_coh ~ intl
+             est     se     lo     hi    p
+Intercept  0.438  0.024  0.390  0.485  0.0
+intl       0.135  0.030  0.077  0.193  0.0
+
+== valence ~ konteks + log(n) (cakupan>0.2) (n_kalimat=595, n_pidato=10) ==
+valence ~ intl + logn
+             est     se     lo     hi      p
+Intercept  5.802  0.152  5.504  6.100  0.000
+intl       0.137  0.064  0.011  0.262  0.033
+logn       0.002  0.031 -0.058  0.062  0.955
+
+== arousal ~ konteks + log(n) (cakupan>0.2) (n_kalimat=595, n_pidato=10) ==
+arousal ~ intl + logn
+             est     se     lo     hi     p
+Intercept  3.798  0.115  3.573  4.023  0.00
+intl       0.150  0.042  0.068  0.232  0.00
+logn       0.027  0.024 -0.021  0.074  0.27
+
+== dominance ~ konteks + log(n) (cakupan>0.2) (n_kalimat=595, n_pidato=10) ==
+dominance ~ intl + logn
+             est     se     lo     hi      p
+Intercept  5.724  0.222  5.288  6.160  0.000
+intl       0.117  0.078 -0.036  0.269  0.135
+logn      -0.011  0.050 -0.108  0.086  0.822
+
+== Posisi -> koherensi lokal (n_kalimat=594, n_pidato=10) ==
+local_coh ~ pos + pos2
+             est     se     lo     hi      p
+Intercept  0.361  0.027  0.309  0.413  0.000
+pos       -0.012  0.025 -0.061  0.037  0.639
+pos2       0.055  0.096 -0.134  0.243  0.569
+
+== Posisi -> koherensi global (n_kalimat=604, n_pidato=10) ==
+global_coh ~ pos + pos2
+             est     se     lo     hi      p
+Intercept  0.537  0.031  0.477  0.597  0.000
+pos       -0.051  0.016 -0.082 -0.021  0.001
+pos2       0.002  0.060 -0.115  0.119  0.972
+
+== Posisi -> valence (n_kalimat=595, n_pidato=10) ==
+valence ~ pos + pos2
+             est     se     lo     hi      p
+Intercept  5.878  0.058  5.764  5.992  0.000
+pos       -0.072  0.070 -0.210  0.066  0.304
+pos2       0.476  0.269 -0.051  1.004  0.077
+
+== RQ4: |delta arousal| ~ koherensi lokal (n_kalimat=592, n_pidato=10) ==
+d_ar ~ local_coh
+             est     se     lo     hi    p
+Intercept  0.461  0.037  0.389  0.532  0.0
+local_coh -0.323  0.067 -0.454 -0.191  0.0
